@@ -47,18 +47,25 @@ namespace Tests
                         
                 for(int i=0; i<DicToList.Count; i++)
                 {
-                    var item = DicToList[i];                
-                    while(number >= item.Value){                    
+                    var item = DicToList[i];   // Recursive on all values of the Roman List.          
+                    while(number >= item.Value){
                         // check for 9th and 4rth value
                         string stringNumber = number.ToString();
                         int firstDigit = int.Parse(stringNumber[0].ToString());                    
 
-                        if( firstDigit == 9 || firstDigit == 4)
-                        {                        
-                            int calucuationValue =  item.Value + ( DicToList[i+1].Value * 4 );                     
-                            this.result.Add( DicToList[i+1].Key.ToString() + DicToList[i-1].Key.ToString() );                        
+                        if( firstDigit == 9 )
+                        {
+                            int calucuationValue =  item.Value + ( DicToList[i+1].Value * 4 ); // 
+                            this.result.Add( DicToList[i+1].Key.ToString() + DicToList[i-1].Key.ToString() );
                             number -= calucuationValue;
-                            continue;  
+                            continue;
+                        }
+                        if( firstDigit == 4)
+                        {
+                            int calucuationValue =  DicToList[i].Value * 4; // 
+                            this.result.Add( DicToList[i].Key.ToString() + DicToList[i-1].Key.ToString() );
+                            number -= calucuationValue;
+                            continue;
                         }
                         
                         this.result.Add( item.Key.ToString() );
